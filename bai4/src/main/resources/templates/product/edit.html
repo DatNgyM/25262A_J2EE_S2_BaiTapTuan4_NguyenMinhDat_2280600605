@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{_layout :: layout('Edit product', ~{::content})}">
+<head><title>Edit product</title></head>
+<body>
+<th:block th:fragment="content">
+    <h2>Chỉnh sửa sản phẩm</h2>
+    <form th:action="@{/products/edit/{id}(id=${product.id})}" th:object="${product}" method="post"
+          enctype="multipart/form-data">
+        <div class="form-group mb-2">
+            <label for="name">Name</label>
+            <input type="text" class="form-control" id="name" th:field="*{name}" placeholder="product Name"/>
+            <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+        <div class="form-group mb-2">
+            <label for="price">Price</label>
+            <input type="number" class="form-control" id="price" th:field="*{price}" placeholder="price"/>
+            <div class="text-danger" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+        </div>
+        <div class="form-group mb-2">
+            <label for="image">Image:</label>
+            <input type="file" class="form-control" id="image" name="imageProduct" accept="image/png,image/jpeg,image/jpg"/>
+            <p class="text-muted small" th:if="${product.image}">Ảnh hiện tại: <span th:text="${product.image}"></span></p>
+            <div class="text-danger" th:if="${#fields.hasErrors('image')}" th:errors="*{image}"></div>
+        </div>
+        <div class="form-group mb-2">
+            <label for="category">Category:</label>
+            <select class="form-select" id="category" th:field="*{category.id}">
+                <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Cập nhật</button>
+        <a th:href="@{/products}" class="btn btn-secondary">Hủy</a>
+    </form>
+</th:block>
+</body>
+</html>
