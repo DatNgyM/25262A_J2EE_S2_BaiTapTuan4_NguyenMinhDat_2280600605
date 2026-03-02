@@ -22,8 +22,12 @@
             <td th:text="${product.name}"></td>
             <td th:text="${product.price}"></td>
             <td>
-                <img th:if="${product.image}" th:src="@{/images/{filename}(filename=${product.image})}" alt="product"
-                     style="max-width: 80px; max-height: 80px; object-fit: contain;"/>
+                <th:block th:if="${product.image}">
+                    <img th:src="@{/images/{filename}(filename=${product.image})}" alt=""
+                         style="max-width: 80px; max-height: 80px; object-fit: contain;"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"/>
+                    <span style="display: none;">-</span>
+                </th:block>
                 <span th:unless="${product.image}">-</span>
             </td>
             <td th:text="${product.category != null ? product.category.name : '-'}"></td>

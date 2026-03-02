@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Value;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -18,6 +20,9 @@ import java.util.UUID;
 public class ProductService {
     private final List<Product> listProduct = new ArrayList<>();
     private final CategoryService categoryService;
+
+    @Value("${app.upload.dir:uploads}")
+    private String uploadDir;
 
     public ProductService(CategoryService categoryService) {
         this.categoryService = categoryService;
@@ -90,7 +95,7 @@ public class ProductService {
             throw new IllegalArgumentException("Tệp tải lên không phải là hình ảnh!");
         }
         try {
-            Path dirImages = Paths.get("src/main/resources/static/images");
+            Path dirImages = Paths.get(uploadDir).resolve("images");
             if (!Files.exists(dirImages)) {
                 Files.createDirectories(dirImages);
             }
